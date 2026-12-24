@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="A"] {
+  --bg-hero: #080f38;
+  --bg-hero-glow: #14267e;
+  --bg-work: #0a0a0c;
+  --bg-footer: #080f38;
+  --bg-footer-glow: #132476;
+  --fg-primary: #f6f7fb;
+  --fg-secondary: rgba(246, 247, 251, 0.72);
+  --fg-muted: rgba(246, 247, 251, 0.45);
+  --grid-line: rgba(255, 255, 255, 0.085);
+  --grid-cross: rgba(255, 255, 255, 0.32);
+  --badge-bg: #d4ff00;
+  --badge-fg: #0a0a0c;
+  --accent: #3d6dff;
+  --hud-fg: #f6f7fb;
+  --selection-bg: #d4ff00;
+  --selection-fg: #0a0a0c;
+}
+
+[data-theme="B"] {
+  --bg-hero: #060608;
+  --bg-hero-glow: #1a1b24;
+  --bg-work: #0d0d10;
+  --bg-footer: #060608;
+  --bg-footer-glow: #181922;
+  --fg-primary: #f4f4f6;
+  --fg-secondary: rgba(244, 244, 246, 0.72);
+  --fg-muted: rgba(244, 244, 246, 0.42);
+  --grid-line: rgba(255, 255, 255, 0.075);
+  --grid-cross: rgba(255, 255, 255, 0.3);
+  --badge-bg: #d4ff00;
+  --badge-fg: #08080a;
+  --accent: #a5b4fc;
+  --hud-fg: #f4f4f6;
+  --selection-bg: #ffffff;
+  --selection-fg: #060608;
+}
+
+[data-theme="C"] {
+  --bg-hero: #ecece6;
+  --bg-hero-glow: #cfd7ff;
+  --bg-work: #f6f6f2;
+  --bg-footer: #ecece6;
+  --bg-footer-glow: #cfd7ff;
+  --fg-primary: #0b1026;
+  --fg-secondary: rgba(11, 16, 38, 0.72);
+  --fg-muted: rgba(11, 16, 38, 0.48);
+  --grid-line: rgba(11, 16, 38, 0.09);
+  --grid-cross: rgba(11, 16, 38, 0.36);
+  --badge-bg: #0b1026;
+  --badge-fg: #d4ff00;
+  --accent: #1d4ed8;
+  --hud-fg: #0b1026;
+  --selection-bg: #1d4ed8;
+  --selection-fg: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-hero);
+    color: var(--fg-primary);
+    font-family: "Inter", sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-hero);
+    color: var(--fg-primary);
+    font-family: "Inter", sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+}
+
+.font-display {
+  font-family: "Archivo", sans-serif;
+}
+
+.font-inter-bold {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-hud {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.font-gelasio {
+  font-family: "Gelasio", Georgia, serif;
+}
+
+/* Custom sleek vertical scrollbar matching video */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.32);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.65);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+[data-theme="C"] ::-webkit-scrollbar-thumb {
+  background: rgba(11, 16, 38, 0.28);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Diagonal volumetric lighting backdrop in Hero & Footer matching h02.jpg */
+.cobalt-rays {
+  background-image:
+    radial-gradient(ellipse 72% 62% at 50% 52%, rgba(28, 52, 185, 0.42) 0%, transparent 72%),
+    repeating-linear-gradient(
+      142deg,
+      transparent 0px,
+      transparent 68px,
+      rgba(56, 88, 255, 0.14) 118px,
+      rgba(22, 42, 168, 0.06) 168px,
+      transparent 220px
+    ),
+    radial-gradient(circle at 12% 18%, rgba(36, 66, 210, 0.32) 0%, transparent 45%),
+    radial-gradient(circle at 88% 24%, rgba(28, 54, 192, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 18% 85%, rgba(20, 42, 165, 0.26) 0%, transparent 46%);
+}
+
+[data-theme="B"] .cobalt-rays {
+  background-image:
+    radial-gradient(ellipse 64% 54% at 52% 52%, rgba(90, 100, 150, 0.16) 0%, transparent 72%),
+    repeating-linear-gradient(
+      138deg,
+      transparent 0px,
+      transparent 92px,
+      rgba(255, 255, 255, 0.025) 140px,
+      transparent 210px
+    );
+}
+
+[data-theme="C"] .cobalt-rays {
+  background-image:
+    radial-gradient(ellipse 68% 58% at 54% 52%, rgba(90, 130, 255, 0.22) 0%, transparent 72%),
+    repeating-linear-gradient(
+      138deg,
+      transparent 0px,
+      transparent 92px,
+      rgba(29, 78, 216, 0.05) 140px,
+      transparent 210px
+    );
+}
+
+/* Halftone dot cluster patches */
+.halftone-patch {
+  background-image: radial-gradient(currentColor 1.25px, transparent 1.25px);
+  background-size: 8px 8px;
+}
+
+.halftone-dense {
+  background-image: radial-gradient(currentColor 1.4px, transparent 1.4px);
+  background-size: 5px 5px;
+}
+
+/* Dither sunburst overlay for WASM card hover */
+.wasm-sunburst-mask {
+  background-image:
+    radial-gradient(circle at center, rgba(255, 51, 0, 1) 0%, rgba(255, 51, 0, 0.98) 38%, rgba(255, 51, 0, 0) 78%),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(0, 0, 0, 0.95) 0deg 6deg, rgba(255, 51, 0, 0) 6deg 14deg);
+}
+
+/* Reunimos pixel halftone side frame */
+.reunimos-dither-edge {
+  background-image:
+    linear-gradient(to right, #0a0a0c 0px, #0a0a0c 12px, transparent 12px),
+    linear-gradient(to bottom, #0a0a0c 0px, #0a0a0c 12px, transparent 12px);
+  background-size: 28px 28px;
+}
+
+/* Subtle perspective warp container driven by scroll velocity */
+.scroll-warp-card {
+  will-change: transform, filter;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+
+/* Custom crisp lime square cursor accent */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+/* Handwriting lime signature stroke draw */
+@keyframes draw-sig {
+  from {
+    stroke-dashoffset: 680;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sig-path {
+  stroke-dasharray: 680;
+  stroke-dashoffset: 680;
+}
+
+.sig-path-visible {
+  animation: draw-sig 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .sig-path-visible {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
