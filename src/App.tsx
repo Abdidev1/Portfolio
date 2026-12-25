@@ -181,6 +181,9 @@ export default function App() {
         <div className="relative z-30 pt-28 sm:pt-36 pointer-events-none">
           <div className="hidden md:block">
             <h1 className="font-display font-medium text-[clamp(1.9rem,2.75vw,2.65rem)] leading-[1.06] tracking-tight absolute left-[4.8%] top-[18.5vh]">
+              <span className="block font-mono-hud text-[11px] lg:text-[12px] tracking-[0.14em] uppercase opacity-75 mb-1.5">
+                Abdullah Mohsin
+              </span>
               Software
               <br />
               Engineer
@@ -193,19 +196,22 @@ export default function App() {
               cool stuff.
             </p>
             <p className="font-inter-bold text-[14px] lg:text-[15px] leading-[1.52] w-[29vw] max-w-[400px] absolute left-[65.9%] top-[18.5vh]" style={{ color: 'var(--fg-primary)' }}>
-              I&apos;m Abdullah Mohsin. Everything I&apos;m building right now is geared toward two things: landing a big tech internship soon, and eventually working as a software engineer at Apple.
+              I&apos;m Abdullah Mohsin, a Software Engineer building Apex Realms Studios, Pixel Climb, Splitt, and Creest — working toward a big tech internship soon and eventually Apple.
             </p>
           </div>
 
           <div className="md:hidden px-[4.16%] space-y-4">
             <h1 className="font-display font-medium text-3xl leading-[1.06] tracking-tight">
+              <span className="block font-mono-hud text-[11px] tracking-[0.14em] uppercase opacity-75 mb-1">
+                Abdullah Mohsin
+              </span>
               Software Engineer
             </h1>
             <p className="font-inter-bold text-sm leading-relaxed" style={{ color: 'var(--fg-primary)' }}>
               Building games, apps, and cool stuff.
             </p>
             <p className="font-inter-bold text-xs leading-relaxed" style={{ color: 'var(--fg-primary)' }}>
-              I&apos;m Abdullah Mohsin. Everything I&apos;m building right now is geared toward two things: landing a big tech internship soon, and eventually working as a software engineer at Apple.
+              I&apos;m Abdullah Mohsin, a Software Engineer building Apex Realms Studios, Pixel Climb, Splitt, and Creest — working toward a big tech internship soon and eventually Apple.
             </p>
           </div>
         </div>
